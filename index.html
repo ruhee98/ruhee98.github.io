@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruhee Shrestha - Data Engineer & Technical Writer</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.6; 
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+        
+        header { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            color: white; 
+            padding: 80px 20px; 
+            text-align: center; 
+        }
+        
+        .profile-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            margin-bottom: 20px;
+        }
+        
+        header h1 { 
+            font-size: 3em; 
+            margin-bottom: 15px; 
+            font-weight: 700;
+        }
+        
+        header .title {
+            font-size: 1.3em;
+            margin-bottom: 20px;
+            opacity: 0.95;
+            font-weight: 500;
+        }
+        
+        header p { 
+            font-size: 1em; 
+            opacity: 0.9;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto 30px;
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .contact-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            opacity: 0.95;
+            transition: opacity 0.3s;
+        }
+        
+        .contact-links a:hover {
+            opacity: 1;
+        }
+        
+        .container { 
+            max-width: 1100px; 
+            margin: 0 auto; 
+            padding: 50px 20px; 
+        }
+        
+        .section { 
+            margin-bottom: 60px; 
+        }
+        
+        .section h2 { 
+            font-size: 2.2em; 
+            margin-bottom: 30px; 
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        
+        .skill-category {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-top: 4px solid #667eea;
+        }
+        
+        .skill-category h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .skill-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+        
+        /* Projects Section */
+        .projects-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+            gap: 25px; 
+        }
+        
+        .project-card { 
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 25px; 
+            border-radius: 10px; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.2);
+        }
+        
+        .project-card h3 { 
+            margin-bottom: 12px; 
+            color: #764ba2;
+            font-size: 1.2em;
+        }
+        
+        .project-card p {
+            margin-bottom: 12px;
+            color: #555;
+            font-size: 0.95em;
+        }
+        
+        .project-card a { 
+            color: #667eea; 
+            text-decoration: none; 
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .project-card a:hover { 
+            color: #764ba2;
+            text-decoration: underline;
+        }
+        
+        .link-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+        
+        .link-group a {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+        
+        .link-group a:hover {
+            background: #667eea;
+            color: white;
+        }
+        
+        .content-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 18px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .content-card h3 {
+            color: #764ba2;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .content-card p {
+            color: #666;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+        }
+        
+        .content-card a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+            word-break: break-word;
+        }
+        
+        .content-card a:hover {
+            text-decoration: underline;
+            color: #764ba2;
+        }
+        
+        .platform-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-left: 8px;
+            font-weight: 600;
+        }
+        
+        footer { 
+            background: #2c3e50; 
+            color: white; 
+            text-align: center; 
+            padding: 30px 20px;
+            margin-top: 60px;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 { font-size: 2em; }
+            header .title { font-size: 1.1em; }
+            .section h2 { font-size: 1.8em; }
+            .contact-links { gap: 15px; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .profile-photo {
+                width: 120px;
+                height: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <img src="passportphotov3.png" alt="Ruhee Shrestha" class="profile-photo">
+        <h1>Hi there, I'm Ruhee! 👋</h1>
+        <p class="title">Data Engineer & Technical Writer</p>
+        <p>
+            Experienced designing cloud-native data pipelines, ETL/ELT workflows, and real-time CDC architectures 
+            that power analytics and AI products at healthcare and tech startups. Passionate about solving 
+            climate tech and energy market challenges through data-driven and AI/ML solutions. Interested in GTM strategy and creating 
+            exceptional customer experiences.
+        </p>
+        
+        <div class="contact-links">
+            <a href="mailto:rshrestha@wpi.edu">📧 Email</a>
+            <a href="https://linkedin.com/in/ruhee-shrestha" target="_blank">🏢 LinkedIn</a>
+            <a href="https://medium.com/@sruhee98" target="_blank">✍️ Medium</a>
+            <a href="https://github.com/ruhee98" target="_blank">💻 GitHub</a>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Skills Section -->
+        <section class="section">
+            <h2>🛠️ Skills & Tools</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">SQL</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Cloud & ETL Tools</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">AWS (Glue, Lambda, Redshift)</span>
+                        <span class="skill-tag">Azure (Data Factory, SQL)</span>
+                        <span class="skill-tag">dbt</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Analytics & Optimization</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Tableau</span>
+                        <span class="skill-tag">Optimization (PuLP, Gurobi)</span>
+                        <span class="skill-tag">Statistical Analysis (SPSS)</span>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Databases</h3>
+                    <div class="skill-tags">
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">Snowflake</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">DuckDB</span>
+                        <span class="skill-tag">MySQL</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Energy Analytics Projects -->
+        <section class="section">
+            <h2>⚡ Energy Analytics Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Impact of Renewable Energy and Battery Storage on ERCOT Price Volatility</h3>
+                    <p>Analysis of how renewable energy integration and battery storage systems affect electricity price volatility in ERCOT market.</p>
+                    <p><strong>Tech:</strong> Python, REST API, statsmodels, pandas, scikit-learn</p>
+                </div>
+                
+                <div class="project-card">
+                    <h3>Smart Microgrid Optimization with PV, Battery Storage, and Demand Response</h3>
+                    <p>Mixed-Integer Linear Programming optimization model for integrated microgrid systems combining PV generation, battery storage, and demand response.</p>
+                    <p><strong>Tech:</strong> Python, PuLP, MILP, Optimization</p>
+                    <div class="link-group">
+                        <a href="https://github.com/ruhee98/smart-microgrid-optimization-lp" target="_blank">View on GitHub →</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <h3>ISO New England Pumped Hydro Optimization</h3>
+                    <p>Co-optimization framework for pumped hydro charging and generation schedules using ISO-NE wholesale electricity market data.</p>
+                    <p><strong>Tech:</strong> Python, PuLP, Market Data Analysis</p>
+                    <div class="link-group">
+                        <a href="https://github.com/ruhee98/iso-ne-pumped-hydro-optimization" target="_blank">View on GitHub →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Analytics & ML Projects -->
+        <section class="section">
+            <h2>📊 Analytics & ML Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>NYC Taxi Demand Forecasting and Traffic Modeling</h3>
+                    <p>ML models (XGBoost, HGB, Random Forest, KMeans) for forecasting taxi demand and detecting traffic surges with geospatial insights.</p>
+                    <p><strong>Tech:</strong> Python, Machine Learning, scikit-learn</p>
+                    <div class="link-group">
+                        <a href="https://github.com/ruhee98/NYC_Taxi_Demand_Forecasting" target="_blank">View on GitHub →</a>
+                    </div>
+                </div>
+                
+                <div class="project-card">
+                    <h3>Predictive Modeling of Purchase Intent from E-Commerce Clickstream Data</h3>
+                    <p>Classification model predicting user conversion using feature engineering on temporal and sequential clickstream patterns.</p>
+                    <p><strong>Tech:</strong> Azure AutoML, Python, Feature Engineering</p>
+                    <div class="link-group">
+                        <a href="https://github.com/ruhee98/MIS587_BAML_Final_Project" target="_blank">View on GitHub →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Content -->
+        <section class="section">
+            <h2>✍️ Technical Content & Articles</h2>
+            
+            <div class="content-card">
+                <h3>AI-Driven Customer Support Intelligence with Estuary and Snowflake Cortex</h3>
+                <p><strong>Platform:</strong> <span class="platform-badge">Estuary</span></p>
+                <p>End-to-end streaming pipeline for customer support data with AI-powered sentiment analysis, summarization, and issue classification.</p>
+                <a href="https://estuary.dev/blog/how-to-build-ai-driven-customer-support-intelligence-with-estuary-and-snowflake-cortex" target="_blank">Read Article →</a>
+            </div>
+            
+            <div class="content-card">
+                <h3>Building an AI-Ready Air Quality Analytics Pipeline with Estuary and MotherDuck</h3>
+                <p><strong>Platform:</strong> <span class="platform-badge">Estuary</span></p>
+                <p>Tutorial on creating real-time air quality monitoring pipelines with modern data tools and analytics.</p>
+                <a href="https://estuary.dev/blog/build-air-quality-analytics-pipeline-with-estuary-and-motherduck/" target="_blank">Read Article →</a>
+            </div>
+            
+            <div class="content-card">
+                <h3>Build ELT Pipelines with DBT and Matia: A Guide</h3>
+                <p><strong>Platform:</strong> <span class="platform-badge">Matia</span></p>
+                <p>Comprehensive guide on building ELT pipelines combining dbt's transformation capabilities with Matia's integration platform.</p>
+                <a href="https://www.matia.io/blog/build-elt-pipeline-with-dbt-matia" target="_blank">Read Article →</a>
+            </div>
+            
+            <div class="content-card">
+                <h3>Build a Reverse ETL Pipeline: Salesforce to Snowflake</h3>
+                <p><strong>Platform:</strong> <span class="platform-badge">Matia</span></p>
+                <p>Guide on implementing reverse ETL pipelines to operationalize data insights back to business applications.</p>
+                <a href="https://www.matia.io/blog/reverse-etl-manual-vs-managed" target="_blank">Read Article →</a>
+            </div>
+            
+            <div class="content-card">
+                <h3>MongoDB to ClickHouse for E-commerce Analytics</h3>
+                <p><strong>Platform:</strong> <span class="platform-badge">Estuary</span></p>
+                <p>Tutorial on streaming data from MongoDB to ClickHouse for real-time e-commerce analytics and reporting.</p>
+                <a href="https://estuary.dev/blog/mongodb-to-clickhouse-ecommerce-analytics/" target="_blank">Read Article →</a>
+            </div>
+            
+            <div class="content-card">
+                <h3>Flight Traffic Analytics with Estuary + StarTree</h3>
+                <p><strong>Platform:</strong> <span class="platform-badge">Estuary</span></p>
+                <p>Building real-time flight traffic analytics pipelines combining streaming data integration with analytical databases.</p>
+                <a href="https://estuary.dev/blog/flight-traffic-analytics-estuary-startree/" target="_blank">Read Article →</a>
+            </div>
+            
+            <div class="content-card">
+                <h3>Real-Time Monitoring with Databricks</h3>
+                <p><strong>Platform:</strong> <span class="platform-badge">Estuary</span></p>
+                <p>Guide on implementing real-time monitoring solutions using Databricks and modern data pipelines.</p>
+                <a href="https://estuary.dev/blog/shopify-to-snowflake-integration/" target="_blank">Read Article →</a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Ruhee Shrestha. All rights reserved.</p>
+        <p>Data Engineer | Technical Writer | Analyst  </p>
+    </footer>
+</body>
+</html>
